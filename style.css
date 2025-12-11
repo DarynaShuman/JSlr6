@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 960px;
+  margin: 20px auto;
+  line-height: 1.5;
+  padding: 0 10px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.tabs-nav {
+  display: flex;
+  border-bottom: 1px solid #ccc;
+  background: #f0f0f0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  color: #0077cc;
+  border-bottom: 2px solid #0077cc;
+}
+
+.tab-btn:not(.active):hover {
+  background: #e3e3e3;
+}
+
+.tabs-content {
+  padding: 15px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Generator layout */
+
+.generator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.controls label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.controls input[type="range"] {
+  width: 100%;
+}
+
+.decor-group {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px;
+  margin-top: 10px;
+}
+
+.decor-group label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  margin-bottom: 4px;
+}
+
+.preview-box {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  text-align: center;
+  text-decoration: none;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.css-output {
+  background: #272822;
+  color: #f8f8f2;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+code {
+  background: #eee;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .generator {
+    grid-template-columns: 1fr;
+  }
+}

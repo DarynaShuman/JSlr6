@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>ЛР 8 — Вкладки та CSS-генератор</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Лабораторна робота №8 — Вкладки та CSS-генератор</h1>
+
+  <div class="tabs">
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="tab-about">Про роботу</button>
+      <button class="tab-btn" data-tab="tab-example">Приклад вкладок</button>
+      <button class="tab-btn" data-tab="tab-generator">CSS-генератор</button>
+    </div>
+
+    <div class="tabs-content">
+      <section id="tab-about" class="tab-panel active">
+        <h2>Про роботу</h2>
+        <p>
+          Ця сторінка реалізує дві частини лабораторної роботи №8:
+        </p>
+        <ul>
+          <li>система вкладок (tabs), що перемикає вміст без перезавантаження сторінки;</li>
+          <li>CSS-генератор, який дозволяє змінювати властивості <code>border-radius</code>,
+              <code>text-align</code> та <code>text-decoration</code> і отримувати готовий код.</li>
+        </ul>
+      </section>
+
+      <section id="tab-example" class="tab-panel">
+        <h2>Демонстрація вкладок</h2>
+        <p>
+          Ви зараз перебуваєте у вкладці <strong>«Приклад вкладок»</strong>. Натискаючи заголовки вкладок
+          у верхній панелі, можна перемикати відображуваний вміст. Активна вкладка підсвічується,
+          а інші — приховані.
+        </p>
+        <p>
+          Реалізація побудована на роботі з DOM: для заголовків вкладок використано атрибут
+          <code>data-tab</code>, який вказує на відповідний блок контенту.
+        </p>
+      </section>
+
+      <section id="tab-generator" class="tab-panel">
+        <h2>CSS-генератор (border-radius, text-align, text-decoration)</h2>
+
+        <div class="generator">
+          <div class="controls">
+            <h3>Налаштування</h3>
+
+            <label>
+              Border radius (px):
+              <input type="range" id="radiusRange" min="0" max="60" value="15" />
+              <span id="radiusValue">15</span> px
+            </label>
+
+            <label>
+              text-align:
+              <select id="textAlignSelect">
+                <option value="left">left</option>
+                <option value="center" selected>center</option>
+                <option value="right">right</option>
+                <option value="justify">justify</option>
+              </select>
+            </label>
+
+            <fieldset class="decor-group">
+              <legend>text-decoration</legend>
+              <label>
+                <input type="radio" name="textDecor" value="none" checked /> none
+              </label>
+              <label>
+                <input type="radio" name="textDecor" value="underline" /> underline
+              </label>
+              <label>
+                <input type="radio" name="textDecor" value="line-through" /> line-through
+              </label>
+              <label>
+                <input type="radio" name="textDecor" value="overline" /> overline
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="preview">
+            <h3>Попередній перегляд</h3>
+            <div id="previewBox" class="preview-box">
+              Мій CSS-генератор
+            </div>
+
+            <h3>Згенерований CSS</h3>
+            <pre id="cssOutput" class="css-output"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
